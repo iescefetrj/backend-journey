@@ -1,8 +1,8 @@
-#📘 Backend Developer Roadmap (Beginner → Intern/Junior)
+# 📘 Backend Developer Roadmap (Beginner → Intern/Junior)
 
 This roadmap introduces the core concepts of backend development, focusing on Node.js and JavaScript, while giving students enough context to compare with other ecosystems.
 
-##🧱 1. Programming Fundamentals
+## 🧱 1. Programming Fundamentals
 
 Goal: Be comfortable reading and writing backend-oriented code.
 
@@ -18,7 +18,7 @@ Types, interfaces
 
 Why TypeScript matters in backend systems
 
-##🌐 2. Web Fundamentals
+## 🌐 2. Web Fundamentals
 
 Goal: Understand how the web actually works behind the scenes.
 
@@ -34,7 +34,7 @@ Routes and controllers
 
 Request vs Response lifecycle
 
-##🗄️ 3. Databases (Basics)
+## 🗄️ 3. Databases (Basics)
 
 Goal: Learn how data is stored and retrieved.
 
@@ -46,7 +46,7 @@ CRUD operations
 
 Basic modeling (tables, documents)
 
-##🧩 4. Frameworks & Libraries
+## 🧩 4. Frameworks & Libraries
 
 Goal: Stop reinventing the wheel and use real-world tools.
 
@@ -56,7 +56,7 @@ Why backend frameworks exist
 
 Dependency management (npm, yarn, pnpm)
 
-##🚀 5. JavaScript Backend Frameworks
+## 🚀 5. JavaScript Backend Frameworks
 
 Goal: Build real APIs.
 
@@ -80,7 +80,7 @@ Controllers, services, modules
 
 Dependency Injection
 
-##🔐 6. Authentication & Security Basics
+## 🔐 6. Authentication & Security Basics
 
 Goal: Protect users and data.
 
@@ -94,7 +94,7 @@ Intro to API security concepts
 
 Where Protocol Buffers (Protobufs) fit in modern systems
 
-⚖️ 7. Framework Comparison & Ecosystem Awareness
+## ⚖️ 7. Framework Comparison & Ecosystem Awareness
 
 Goal: Think like an engineer, not a fanboy.
 
@@ -110,7 +110,7 @@ Why Node.js is different
 
 When to choose each stack
 
-##🎯 Final Goal
+## 🎯 Final Goal
 
 By the end of this roadmap, students should be able to:
 
