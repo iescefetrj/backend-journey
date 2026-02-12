@@ -5,7 +5,12 @@ const slowTransform = new Transform({
   objectMode: true,
   transform(row, _, callback) {
     setTimeout(() => {
-      callback(null, row)
+      if (row.genre.includes('Science')) {
+
+        callback(null, row)
+      } else {
+        callback(null)
+      }
     }, 1000)
   }
 })
