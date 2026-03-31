@@ -13,12 +13,10 @@ services:
       - db
   redis:
     image: redis
-    restart: always
     ports:
      - 6379:6379
   db:
     image: postgres:16-alpine
-    restart: always
     env_file:
       - .env
     ports:
@@ -26,6 +24,5 @@ services:
 
   adminer:
     image: adminer
-    restart: always
     ports:
       - 8080:8080

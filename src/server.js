@@ -1,9 +1,14 @@
 import express from 'express'
-
+import "dotenv/config"
+import cors from 'cors'
+import { router } from './routes/index.js'
 const server = express()
+const PORT = process.env.PORT || 3000
 
-server.get('/', (req, res) => {
-    res.send('<h1>Hello World!</h1>')
-})
+server.use(cors())
+server.use(express.json())
 
-server.listen(3000, () => console.log('Server is running on port 3000'))
+server.use(router)
+
+server.listen(PORT, () => console.log(`Server is running on port ${PORT}`))
+
