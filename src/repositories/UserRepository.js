@@ -1,32 +1,81 @@
-import { readFile, writeFile } from 'fs'
-import { join } from 'path'
+import { pool } from '../../db/connection.js'
 
-const DB_PATH = join(process.cwd(), 'db', 'users.json')
+const TABLE = 'users'
+const COLUMNS = 'name, email'
 
-export function readDB() {
-    return new Promise((resolve) => {
-        readFile(DB_PATH, 'utf-8', (err, data) => {
-            if (err) {
-                console.error('Error reading file', err)
-                resolve([])
-            } else {
-                const users = JSON.parse(data || '[]')
-                resolve(users)
-            }   
-        })
-    })
+export async function getAll () {
+    try {
+
+        const users = await pool.query(`
+            SELECT ${COLUMNS} FROM ${TABLE}
+        `)
+
+        return users.rows
+    } catch (error) {
+        console.error(error.message)
+        throw error
+    }
 }
 
-export function writeDB(users) {
-    return new Promise((resolve) => {
-        writeFile(DB_PATH, JSON.stringify(users, null, 2), (err) => {
-            if (err) {
-                console.error('Error writing to file', err)
-                resolve(false)
-            } else {
-                console.log('User saved successfully')
-                resolve(true)
-            }
-        })
-    })
+export async function getById (id) {
+    try {
+
+        const users = await pool.query(`
+            SELECT ${COLUMNS} FROM ${TABLE}
+            WHERE id = $1
+        `, [id])
+
+        return users.rows[0]
+    } catch (error) {
+        console.error(error.message)
+        throw error
+    }
+}
+
+export async function create (user) {
+    try {
+        const id = Date.now()
+
+        const created = await pool.query(`
+            INSERT INTO ${TABLE} (id, name, email)    
+            VALUES ($1, $2, $3)
+            RETURNING ${COLUMNS}
+        `, [id, user.name, user.email])
+
+        return created.rows[0]
+    } catch (error) {
+        console.error(error.message)
+        throw error
+    }
+}
+
+export async function update (user) {
+    try {
+        const updated = await pool.query(`
+            UPDATE ${TABLE}
+            SET name = $1, email = $2 
+            WHERE id = $3
+            RETURNING ${COLUMNS}
+        `, [user.name, user.email, user.id])
+
+        return updated.rows[0]
+    } catch (error) {
+        console.error(error.message)
+        throw error
+    }
+}
+
+export async function deleteUser (id) {
+    try {
+        const deleted = await pool.query(`
+            DELETE FROM ${TABLE}
+            WHERE id = $1
+            RETURNING ${COLUMNS}
+        `, [id])
+
+        return deleted.rows[0]
+    } catch (error) {
+        console.error(error.message)
+        throw error
+    }
 }

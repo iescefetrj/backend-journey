@@ -1,72 +1,43 @@
-import { readDB, writeDB } from "../repositories/UserRepository.js";
-
+import * as repo from "../repositories/UserRepository.js";
 
 export async function getAllUsers() {
     try {
-        const users = await readDB()
+        const users = await repo.getAll()
         return users
     } catch (error) {
         console.error(error.message)
+        throw error
     }
 }
 
 export async function createUser(user) {
     try {
-
-        const users = await getAllUsers()
-        users.push({
-            id: Date.now(),
-            ...user
-        })
-
-        const created = await writeDB(users)
+        const created = await repo.create(user)
         return created
     } catch (error) {
         console.error(error)
+        throw error
     }
 }
 
-export async function updateUser(user, phone) {
+export async function updateUser(user) {
     try {
-        const users = await getAllUsers()
-        const index = users.findIndex((u) => {
-
-            return u.phone === phone
-        })
-        console.log(index)
         
-        if (index === -1){
-            throw new Error('not found')
-        }
-
-        users[index] = {
-            ...users[index],   
-            ...user,
-            updatedAt: Date.now(),
-        }
-        
-        await writeDB(users)
-        return user
+        const updated = await repo.update(user)
+        return updated
 
     } catch (error) {
         console.error(error)
+        throw error
     }
 }
 
-export async function deleteUser(phone) {
+export async function deleteUser(id) {
     try {
-        const users = await getAllUsers()
-        const index = users.findIndex((u) => {
-            return u.phone === phone
-        })
-        if (index === -1){
-            throw new Error('not found')
-        }
-
-        const deleted = users.splice(index, 1)[0]
-        await writeDB(users)
+        const deleted = await repo.deleteUser(id)
         return deleted
     } catch (error) {
         console.error(error)
+        throw error
     }
 }

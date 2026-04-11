@@ -7,6 +7,6 @@ router.get('/users', getAllUsers)
 
 router.post('/users', createUser)
 
-router.put('/users/:phone', updateUser)
+router.put('/users/:id', updateUser)
 
-router.delete('/users/:phone', deleteUser)
+router.delete('/users/:id', deleteUser)

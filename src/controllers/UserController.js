@@ -37,10 +37,13 @@ export async function getAllUsers (req, res) {
 export async function updateUser (req, res) {
     try {
 
-        const { phone } = req.params
+        const { id } = req.params
         const user = req.body
 
-        const updated = await update(user, phone)
+        const updated = await update({
+            ...user,
+            id
+        })
         res.status(200).send({
             user: updated
         })
@@ -53,9 +56,9 @@ export async function updateUser (req, res) {
 
 export async function deleteUser (req, res) {
     try {
-        const { phone } = req.params
+        const { id } = req.params
 
-        const deleted = await deleteU(phone)
+        const deleted = await deleteU(id)
         res.status(200).send({
             user: deleted
         })
